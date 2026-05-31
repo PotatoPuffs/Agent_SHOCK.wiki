@@ -54,19 +54,6 @@ The full data flow between subsystems in Agent_SHOCK.
 - **Middleware → Actuation:** serial message `C<0|1>D<ms>\n`
 - **Actuation → Game:** physical mouse movement via EMS-driven forearm contraction
 
-
-## Pages
-
-- [Project Overview](#Project-Overview)
-- [Subsystem Architecture](#Subsystem-Architecture)
-- [Perception](Perception)
-- [Cognition](Reinforced-Learning-Agent)
-- [Middleware](Middleware)
-- [Actuation](Actuation)
-- [Installation](Installation)
-- [Running the System](Running-the-System)
-- [Team](Team)
-
 ## Quick Links
 
 - [GitHub Repository](https://github.com/PotatoPuffs/Agent_SHOCK)
