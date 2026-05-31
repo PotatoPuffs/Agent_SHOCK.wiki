@@ -70,6 +70,6 @@ The full data flow between subsystems in Agent_SHOCK.
 ## Quick Links
 
 - [GitHub Repository](https://github.com/PotatoPuffs/Agent_SHOCK)
-- Project Teaser Video: 
+- Project Teaser Video: https://youtu.be/w6gSG5MQ9fc
 - Project Portfolio Website: _[link coming soon]_
 - Demo Video: _[link coming soon]_
