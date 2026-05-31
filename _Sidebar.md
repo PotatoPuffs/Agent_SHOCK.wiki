@@ -22,5 +22,5 @@
 
 ### 🔗 Links
 - [GitHub Repo](https://github.com/PotatoPuffs/Agent_SHOCK)
-- [Portfolio](#) *(coming soon)*
-- [Demo Video](#) *(coming soon)*
+- [Portfolio](https://potatopuffs.github.io/Agent_SHOCK) 
+- [Demo Video](https://potatopuffs.github.io/Agent_SHOCK/videos.html)
