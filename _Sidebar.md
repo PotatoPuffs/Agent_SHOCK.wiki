@@ -1,8 +1,8 @@
 ## Agent_SHOCK ⚡
 
 **[Home](Home)**
-- [Project Overview](Project-Overview)
-- [Subsystem Architecture](Subsystem-Architecture)
+- [Project Overview](#Project-Overview)
+- [Subsystem Architecture](#Subsystem-Architecture)
 - [Team](Team)
 ---
 
