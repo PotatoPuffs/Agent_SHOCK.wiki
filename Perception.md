@@ -30,8 +30,6 @@ A computer vision pipeline processes each captured frame to locate the target:
 - Uses blob detection or contour finding to extract target centre coordinates
 - Debug mode (`--debug` flag) opens a CV window showing what the detector sees
 
-<img width="768" height="432" alt="AI Project Demo Presentation_Group 14 (1)" src="https://github.com/user-attachments/assets/924ac94a-8647-4abd-8d1c-14c219ab9292" />
-
 ### CNN Inference
 
 > 🚧 _CNN model integration in progress. Details to be added._
