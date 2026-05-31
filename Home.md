@@ -62,5 +62,5 @@ See the [Installation](Installation) and [How to run system](Running-the-system)
 
 - [GitHub Repository](https://github.com/PotatoPuffs/Agent_SHOCK)
 - Project Teaser Video: https://youtu.be/w6gSG5MQ9fc
-- Project Portfolio Website: _[link coming soon]_
-- Demo Video: _[link coming soon]_
+- Project Portfolio Website: https://potatopuffs.github.io/Agent_SHOCK
+- Demo Video: https://potatopuffs.github.io/Agent_SHOCK/videos.html
