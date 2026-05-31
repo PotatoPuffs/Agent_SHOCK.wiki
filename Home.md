@@ -44,10 +44,10 @@ Agent_SHOCK was built by the **Pixel Fairies**.
 
 | Subsystem | Owner | Key Technologies |
 |---|---|---|
-| Perception | Amadee Thotawatta, Angelyn Co| OpenCV, CNN, screen capture |
-| Cognition | Dyandra Prins, Angelyn Co| Stable-Baselines3, PPO, custom Gym env |
-| Middleware | Osmond Lau | micro-ROS, ROS2, serial/USB |
-| Actuation | Jake Nockles | Arduino, TENS, relay circuit |
+| [Perception](Perception) | Amadee Thotawatta, Angelyn Co| OpenCV, CNN, screen capture |
+| [Cognition](Reinforced-Learning-Agent) | Dyandra Prins, Angelyn Co| Stable-Baselines3, PPO, custom Gym env |
+| [Middleware](Middleware) | Osmond Lau | micro-ROS, ROS2, serial/USB |
+| [Actuation](Actuation-EMS) | Jake Nockles | Arduino, TENS, relay circuit |
 
 ### Inter-subsystem Interfaces
 
@@ -55,6 +55,8 @@ Agent_SHOCK was built by the **Pixel Fairies**.
 - **Cognition → Middleware:** control command `{channel: int, duration_ms: int}`
 - **Middleware → Actuation:** serial message `C<0|1>D<ms>\n`
 - **Actuation → Game:** physical mouse movement via EMS-driven forearm contraction
+
+See the [Installation](Installation) and [How to run system](Running-the-system) pages to set-up the system.
 
 ## Quick Links
 
