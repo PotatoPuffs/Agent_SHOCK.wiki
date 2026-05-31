@@ -1,6 +1,6 @@
 # Cognition 
 
->**Owner:** Dyandra Prins (RL Architect)
+>**Owner:** Dyandra Prins (RL Architect), Angelyn Co (Custom Environment Builder)
 
 ### Purpose
 
