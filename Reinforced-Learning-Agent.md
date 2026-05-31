@@ -1,6 +1,6 @@
-# Cognition — "The Brain"
+# Cognition 
 
-**Owner:** Dyandra Prins (RL Architect)
+>**Owner:** Dyandra Prins (RL Architect)
 
 ### Purpose
 
