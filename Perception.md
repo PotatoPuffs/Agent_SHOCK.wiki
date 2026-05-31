@@ -1,6 +1,6 @@
 # Perception
 
->**Owner:** Amadee Thotawatta (Vision + Perception Engineer), Angelyn Co (Perception Support + Calibration)
+>**Owner:** Amadee Thotawatta (Vision + Perception Engineer), Angelyn Co (Perception Calibration)
 
 ### **Purpose**
 
