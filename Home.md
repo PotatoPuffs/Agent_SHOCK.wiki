@@ -38,12 +38,14 @@ The full data flow between subsystems in Agent_SHOCK.
 
 <img width="662" height="372" alt="Screenshot 2026-05-31 at 2 27 29 pm" src="https://github.com/user-attachments/assets/5ead1286-cbd2-45b7-8143-4d8fe9e8ec68" />
 
+## Team — The Pixel Fairies
 ### Subsystem Responsibilities
+Agent_SHOCK was built by the **Pixel Fairies**.
 
 | Subsystem | Owner | Key Technologies |
 |---|---|---|
-| Perception | Amadee Thotawatta, Angelyn Co | OpenCV, CNN, screen capture |
-| Cognition | Dyandra Prins | Stable-Baselines3, PPO, custom Gym env |
+| Perception | Amadee Thotawatta, Angelyn Co| OpenCV, CNN, screen capture |
+| Cognition | Dyandra Prins, Angelyn Co| Stable-Baselines3, PPO, custom Gym env |
 | Middleware | Osmond Lau | micro-ROS, ROS2, serial/USB |
 | Actuation | Jake Nockles | Arduino, TENS, relay circuit |
 
