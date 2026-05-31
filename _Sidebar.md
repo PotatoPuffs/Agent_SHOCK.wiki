@@ -3,7 +3,7 @@
 **[🏠Home](Home)**
 - [Project Overview](Home#Project-Overview)
 - [Subsystem Architecture](Home#Subsystem-Architecture)
-- [Team](Home#Team)
+- [Team](Home#Team--The-Pixel-Fairies)
 ---
 
 ### 🔬 Subsystems
