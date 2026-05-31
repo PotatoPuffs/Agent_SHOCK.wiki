@@ -16,11 +16,13 @@ The custom environment is defined in `env/aiming_env.py`.
 
 - **Observation space:** `[pixel_error, cursor_x, target_direction]` (3 floats)
 - **Action space:** `{move_left, move_right, click}` (discrete, 3 actions)
-- **Reward function:**
-  - `-|error| / screen_width` per step (continuous penalty for being off-target)
-  - `+10` on successful hit
-  - `-2` on miss
-  - `-5` on timeout
+
+>[!NOTE]
+> - **Reward function:** (change to what actual code is)
+> - `-|error| / screen_width` per step (continuous penalty for being off-target)
+> - `+10` on successful hit
+> - `-2` on miss
+> - `-5` on timeout
 
 The target moves laterally (left/right) at random intervals, mimicking aiming.pro's lateral movement drills.
 
@@ -40,7 +42,8 @@ python scripts/train.py --render  # visual mode (slower)
 - `./training_curve.png` — reward and hit-rate plot, updated every 5k steps
 - `./tb_logs/` — TensorBoard logs
 
-## Reward Structure
+> [!NOTE] 
+> Reward Structure (change to what the code says)
 
 | Event | Reward |
 |---|---|
@@ -68,9 +71,9 @@ Training in simulation is faster and safer, but the real environment introduces 
 **Mitigation:** After initial sim training, run fine-tuning sessions against the real deployment using `model.learn()` with real observations. Pre-trained sim weights give a strong starting point.
 
 ## Deployment
-
-The trained policy is loaded and run in `scripts/screen_agent.py`:
-
+> [!NOTE]
+> The trained policy is loaded and run in `scripts/screen_agent.py`:
+> change accordingly
 ```bash
 python scripts/screen_agent.py --dry-run --debug   # observe without acting
 python scripts/screen_agent.py --click             # agent clicks, human moves
