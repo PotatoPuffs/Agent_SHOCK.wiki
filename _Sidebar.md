@@ -1,9 +1,9 @@
 ## Agent_SHOCK ⚡
 
 **[🏠Home](Home)**
-- [Project Overview](#Project-Overview)
-- [Subsystem Architecture](#Subsystem-Architecture)
-- [Team](#Team)
+- [Project Overview](Home#Project-Overview)
+- [Subsystem Architecture](Home#Subsystem-Architecture)
+- [Team](Home#Team)
 ---
 
 ### 🔬 Subsystems
