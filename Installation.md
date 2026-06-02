@@ -25,10 +25,6 @@ pip install -r requirements.txt
 3. Select your board and port
 4. Upload
 
-## ROS2 / micro-ROS Setup
-
-> 🚧 _Step-by-step ROS2 and micro-ROS setup instructions to be added here._
-
 ## Verify Installation
 
 > 🚧 _Verification steps to be added (e.g. running a test script, checking serial connection)._
