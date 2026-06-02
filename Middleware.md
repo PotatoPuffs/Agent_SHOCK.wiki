@@ -98,13 +98,6 @@ The Arduino firmware (`env/sketch_zap.ino`) handles:
 | `FIRE_INTERVAL`  | 0.5s    | Gap between each firing            |
 | `PULSE_DURATION` | 0.1s    | How long each relay stays on       |
 
-## Installation
-
-1. Upload `env/sketch_zap.ino` to Arduino via Arduino IDE
-2. Install Python dependencies:
-
-Baud Rate: 115200
-
 The channel maps to a physical relay, which in turn connects to one channel of the TENS unit.
 
 ## MCU Firmware
