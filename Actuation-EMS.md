@@ -10,15 +10,15 @@ The Actuation subsystem is the physical interface between the digital control sy
 >[!NOTE]
 >1. The Arduino MCU receives a serial command (e.g. `C0D50\n`)
 2. It triggers the corresponding relay for the specified duration
-3. The relay connects/disconnects the TENS output channel to the electrodes on the forearm
+3. The relay connects/disconnects the TENS output channel to the electrodes on the forearm and hand
 4. The electrical pulse causes the target muscle group to contract
-5. The forearm movement physically moves the mouse cursor left or right
+5. The forearm movement physically moves the mouse cursor left or right and the finger movement clicks the mouse
 
 ## Hardware Components
 >[!NOTE]
 >| Component | Purpose |
 >|---|---|
->| Arduino Uno / Nano / Mega | Microcontroller — parses commands and switches relays |
+>| Arduino Uno | Microcontroller — parses commands and switches relays |
 >| 3× relay modules | Electronic switches for each TENS channel |
 >| TENS / EMS unit | Generates the electrical stimulation waveform |
 >| Electrode pads (×6) | Deliver current to forearm and hand muscle groups — 2 per channel |
