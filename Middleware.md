@@ -1,4 +1,4 @@
-# Middleware 
+# Python and Arduino Communication
 
 > **Owner:** Osmond Lau (Middleware Engineer)
 
