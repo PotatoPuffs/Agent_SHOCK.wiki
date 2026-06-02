@@ -8,8 +8,11 @@ The Middleware subsystem acts as the communication bridge between the software l
 
 ## Technologies
 
-- **Python serial interface** — sends formatted commands to the MCU
-- **Arduino firmware** (`env/ems_controller.ino`) — receives and executes commands
+- **Python** — sends serial commands to the Arduino
+- **PySerial** — Python library for serial communication over USB
+- **pynput** — Python library for keyboard input (spacebar toggle)
+- **Arduino firmware** (`env/sketch_zap.ino`) — receives commands and switches relays
+- **PlatformIO** - Allows  for VSCode to connect to the arduino board.
 
 ## Python Dependencies
 
@@ -26,32 +29,79 @@ Or together:
 
 
 >[!NOTE]
-> change diagram based on actual serial output
-> ## Data Flow
+> Change the ino file to be your main.cpp!!
+
+---
+## Data Flow
+
 ```
 Cognition output:
-{ channel: 0 or 1, duration_ms: 50 }
+{ action: 'L', 'R', 'C', or 'N' }
 |
 ▼
-Python serial write:
-
-"C<channel>D<duration_ms>\n"
-e.g. "C0D50\n"  →  fire left channel for 50ms
-"C1D50\n"  →  fire right channel for 50ms
+Python serial write (serial_test.py):
+Single character over USB at 9600 baud
+e.g. 'L' → fire left channel
+'R' → fire right channel
+'C' → click
+'N' → neutral / stop all
 |
 ▼
-Arduino MCU receives message
-→ triggers relay for specified channel
-→ holds for specified duration
-→ releases (with cooldown)
+Arduino MCU receives character
+→ switches corresponding relay pin HIGH
+→ all other relay pins set LOW first
 ```
+---
 
 ## Serial Protocol
 
-| Message | Meaning |
-|---|---|
-| `C0D50\n` | Fire channel 0 (left) for 50ms |
-| `C1D50\n` | Fire channel 1 (right) for 50ms |
+| Command | Pin | Meaning          |
+|---------|-----|------------------|
+| `L`     | 4   | Left channel ON  |
+| `R`     | 6   | Right channel ON |
+| `C`     | 5   | Click channel ON |
+| `N`     | —   | All channels OFF |
+
+- Baud rate: `9600`
+- Each command is a single ASCII character, no newline required
+- Sending any command first sets all pins LOW before activating the target pin
+
+## MCU Firmware
+
+The Arduino firmware (`env/sketch_zap.ino`) handles:
+
+- Reading incoming serial bytes
+- Switching relay pins based on received command
+- Ensuring all other relays are off before firing a new channel
+
+**Pin mapping:**
+
+| Pin | Channel |
+|-----|---------|
+| 4   | Left    |
+| 5   | Click   |
+| 6   | Right   |
+
+## Python Middleware
+
+`tens_comms/src/serial_test.py` handles:
+
+- Opening the serial connection to the Arduino
+- Cycling through L → R → C in a timed loop
+- Spacebar to toggle the loop on/off
+- Sending N on exit to ensure all relays are off
+
+**Timing parameters:**
+
+| Parameter        | Default | Description                        |
+|------------------|---------|------------------------------------|
+| `FIRE_INTERVAL`  | 0.5s    | Gap between each firing            |
+| `PULSE_DURATION` | 0.1s    | How long each relay stays on       |
+
+## Installation
+
+1. Upload `env/sketch_zap.ino` to Arduino via Arduino IDE
+2. Install Python dependencies:
 
 Baud Rate: 115200
 
@@ -74,9 +124,12 @@ The Arduino firmware (`env/ems_controller.ino`) handles:
 
 >[!NOTE]
 >## Installation
+0. Once you have the tens_comm project folder pasted in your desired location, launch VSCode and import project in PlatformIO.
+1. Identify your serial port — on Windows this will be `COM3`, `COM9`, etc. Check Device Manager under Ports (COM & LPT)
+2. Update `PORT` in `serial_test.py` to match your port
+3. Run the middleware script: 
 
-> 🚧 _Full installation instructions to be added. Placeholder below._
+   `python src/serial_test.py`
 
-1. Upload `env/ems_controller.ino` to Arduino via Arduino IDE
-2. Install Python dependencies: `pip install -r requirements.txt`
-3. Identify serial port: `/dev/ttyUSB0` (Linux/Mac) or `COM3` (Windows)
+## Expected outcomes.
+` Press **spacebar** to start/stop the firing loop, **Q** to quit`
