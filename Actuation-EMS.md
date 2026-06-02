@@ -19,9 +19,9 @@ The Actuation subsystem is the physical interface between the digital control sy
 >| Component | Purpose |
 >|---|---|
 >| Arduino Uno / Nano / Mega | Microcontroller — parses commands and switches relays |
->| 2× relay modules | Electronic switches for each TENS channel |
+>| 3× relay modules | Electronic switches for each TENS channel |
 >| TENS / EMS unit | Generates the electrical stimulation waveform |
->| Electrode pads (×4) | Deliver current to forearm muscle groups — 2 per channel |
+>| Electrode pads (×6) | Deliver current to forearm and hand muscle groups — 2 per channel |
 
 ## Wiring
 ```
@@ -31,9 +31,9 @@ block diagram
 
 ## Electrode Placement
 
-- Two electrode pairs, one per muscle group
-- Target muscle groups: **forearm flexors** (cursor left) and **forearm extensors** (cursor right)
-- Placement: forearm only — never near the chest, heart, or head/neck
+- three electrode pairs, one per muscle group
+- Target muscle groups: **forearm flexors** (cursor left) and **forearm extensors** (cursor right) and **Right index finger flexor** (Left click)
+- Placement: forearm and hand only — never near the chest, heart, or head/neck
 
 > 🚧 _Electrode placement diagram to be added._
 
@@ -45,16 +45,16 @@ Key firmware behaviours:
 - Parses incoming serial messages (`C<channel>D<duration>`)
 - Activates the specified relay for the given duration
 - Enforces a minimum cooldown between activations to prevent over-stimulation
-- Hard caps pulse duration at 200ms
+- Hard caps pulse duration at 800ms
 
 ## Safety Checklist
 
 > ⚠️ **Read and complete this checklist before every EMS testing session.**
 
 - [ ] TENS intensity verified LOW before connecting to person (start at level 5)
-- [ ] Max pulse duration in firmware: 200ms
+- [ ] Max pulse duration in firmware: 800ms
 - [ ] Cooldown in firmware: ≥ 500ms
-- [ ] Stimulation site: forearm only (extensor/flexor digitorum)
+- [ ] Stimulation site: forearm and hand only (extensor/flexor digitorum)
 - [ ] No stimulation near heart, across chest, or near head/neck
 - [ ] Second person present during first EMS session
 - [ ] Participant has been briefed and has given consent
