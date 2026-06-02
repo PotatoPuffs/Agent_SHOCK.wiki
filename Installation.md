@@ -7,7 +7,6 @@
 - Python 3.9+
 - pip
 - Arduino IDE (for firmware upload)
-- _[ROS2 version — to be confirmed]_
 - A TENS/EMS device with two independently switchable channels
 - Arduino Uno, Nano, or Mega
 
