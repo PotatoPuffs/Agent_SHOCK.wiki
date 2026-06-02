@@ -6,13 +6,11 @@
 
 ### What is Agent_SHOCK?
 
-Agent_SHOCK is a closed-loop human-robot hybrid system that uses reinforcement learning and electrical muscle stimulation (EMS) to control a human arm as a robotic actuator.
-
-The system trains an RL agent to aim at moving targets in a browser-based game (aiming.pro). Rather than controlling a robotic arm or virtual cursor directly, the agent's outputs are translated into electrical pulses delivered to the human forearm via a TENS device — causing the muscles to contract and physically move the mouse.
+Agent_SHOCK is a system combining reinforcement learning (RL) and electrical muscle stimulation (EMS) to physically actuate a human arm as a robotic end-effector. An RL agent observes a browser-based aiming game, computes cursor-to-target error and outputs stimulation commands delivered as precisely timed electrical pulses via a TENS device to the forearm, driving muscle contractions that move the mouse in real time.
 
 ### Motivation
 
-Traditional cursor control interfaces rely on conscious, deliberate motor commands. Agent_SHOCK explores an alternative: can a machine *learn* to drive a human limb precisely enough to play a reflex-based game? This sits at the intersection of human-computer interaction, reinforcement learning and bioelectronics.
+Traditional cursor control interfaces rely on conscious, deliberate commands. Agent_SHOCK explores an alternative: can a machine *learn* to drive a human limb precisely enough to play a reflex-based game? This sits at the intersection of human-computer interaction, reinforcement learning and bioelectronics.
 
 ### System Goals
 
