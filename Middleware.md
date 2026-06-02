@@ -117,10 +117,10 @@ The Arduino firmware (`env/ems_controller.ino`) handles:
 
 >[!NOTE]
 >## Installation
-0. Once you have the tens_comm project folder pasted in your desired location, launch VSCode and import project in PlatformIO.
-1. Identify your serial port — on Windows this will be `COM3`, `COM9`, etc. Check Device Manager under Ports (COM & LPT)
-2. Update `PORT` in `serial_test.py` to match your port
-3. Run the middleware script: 
+>1. Once you have the tens_comm project folder pasted in your desired location, launch VSCode and import project in PlatformIO.
+>2. Identify your serial port — on Windows this will be `COM3`, `COM9`, etc. Check Device Manager under Ports (COM & LPT)
+>3. Update `PORT` in `serial_test.py` to match your port
+>4. Run the middleware script: 
 
    `python src/serial_test.py`
 
