@@ -35,5 +35,5 @@ python scripts/screen_agent.py --ems --port /dev/ttyUSB0
 
 ## Demo
 
-- 🎥 **Demo video:** _[Link to be added]_
-- 🌐 **Live demo / portfolio:** _[Link to be added]_
+- 🎥 **Demo video:** https://potatopuffs.github.io/Agent_SHOCK/videos.html
+- 🌐 **Live demo / portfolio:** https://potatopuffs.github.io/Agent_SHOCK/ 
