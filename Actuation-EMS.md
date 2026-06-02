@@ -16,12 +16,12 @@ The Actuation subsystem is the physical interface between the digital control sy
 
 ## Hardware Components
 >[!NOTE]
-| Component | Purpose |
-|---|---|
-| Arduino Uno / Nano / Mega | Microcontroller — parses commands and switches relays |
-| 2× relay modules | Electronic switches for each TENS channel |
-| TENS / EMS unit | Generates the electrical stimulation waveform |
-| Electrode pads (×4) | Deliver current to forearm muscle groups — 2 per channel |
+>| Component | Purpose |
+>|---|---|
+>| Arduino Uno / Nano / Mega | Microcontroller — parses commands and switches relays |
+>| 2× relay modules | Electronic switches for each TENS channel |
+>| TENS / EMS unit | Generates the electrical stimulation waveform |
+>| Electrode pads (×4) | Deliver current to forearm muscle groups — 2 per channel |
 
 ## Wiring
 ```
