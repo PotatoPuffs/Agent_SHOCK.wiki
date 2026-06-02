@@ -11,6 +11,20 @@ The Middleware subsystem acts as the communication bridge between the software l
 - **Python serial interface** — sends formatted commands to the MCU
 - **Arduino firmware** (`env/ems_controller.ino`) — receives and executes commands
 
+## Python Dependencies
+
+Install via pip:
+
+`pip install pyserial`
+
+`pip install pynput`
+
+
+Or together:
+
+`pip install pyserial pynput`
+
+
 >[!NOTE]
 > change diagram based on actual serial output
 > ## Data Flow
@@ -20,6 +34,7 @@ Cognition output:
 |
 ▼
 Python serial write:
+
 "C<channel>D<duration_ms>\n"
 e.g. "C0D50\n"  →  fire left channel for 50ms
 "C1D50\n"  →  fire right channel for 50ms
