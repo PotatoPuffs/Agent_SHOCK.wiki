@@ -42,15 +42,6 @@ Baud Rate: 115200
 
 The channel maps to a physical relay, which in turn connects to one channel of the TENS unit.
 
-## ROS2 Topics
-
-> 🚧 _ROS2 topic names and message types to be documented as implementation is finalised._
-
-| Topic | Direction | Type | Description |
-|---|---|---|---|
-| `/agent/command` | Pub (Python) | _[TBD]_ | Stimulation command from agent |
-| `/mcu/status` | Sub (Python) | _[TBD]_ | Acknowledgement / status from MCU |
-
 ## MCU Firmware
 
 The Arduino firmware (`env/ems_controller.ino`) handles:
@@ -72,6 +63,5 @@ The Arduino firmware (`env/ems_controller.ino`) handles:
 > 🚧 _Full installation instructions to be added. Placeholder below._
 
 1. Upload `env/ems_controller.ino` to Arduino via Arduino IDE
-2. Install ROS2 (Humble or later): _[link to ROS2 install guide]_
-3. Install Python dependencies: `pip install -r requirements.txt`
-4. Identify serial port: `/dev/ttyUSB0` (Linux/Mac) or `COM3` (Windows)
+2. Install Python dependencies: `pip install -r requirements.txt`
+3. Identify serial port: `/dev/ttyUSB0` (Linux/Mac) or `COM3` (Windows)
