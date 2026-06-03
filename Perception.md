@@ -119,6 +119,14 @@
   </tbody>
 </table>
 
+
+<img width="1255" height="147" alt="image (8)" src="https://github.com/user-attachments/assets/a2edaa8c-3de4-4d9a-9833-30eceb26b58c" />
+
+
+<img width="1101" height="270" alt="image (9)" src="https://github.com/user-attachments/assets/5bdd4d77-483d-4d62-8bd7-74fc5ec1a319" />
+
+
+
 <h2>Evaluation Metrics</h2>
 
 <p>Reported by <code>--eval</code> on the held-out validation split, in capture-pixel units. Error is measured against the HSV labels.</p>
