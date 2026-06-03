@@ -233,6 +233,82 @@ Epoch 2/50
   ✓ Saved best model → checkpoints/best_cnn.pth
 
 
+### Command 5 — Validate Localisation Accuracy
+
+```bash
+python validate_localisation.py
+```
+
+Expected:
+```
+============================================================
+  CNN LOCALISATION ACCURACY REPORT
+============================================================
+
+── Euclidean Pixel Error (straight-line distance) ──────────
+  Crosshair │ Mean: 4.3px   Median: 2.1px   Max: 13.6px
+  Target    │ Mean: 152.7px  Median: 76.0px  Max: 538.0px
+
+── Horizontal Error (x-axis) ────────────────────────────────
+  Crosshair │ Mean: 4.2px   Median: 2.0px
+  Target    │ Mean: 100.8px  Median: 48.1px
+
+── Vertical Error (y-axis) ──────────────────────────────────
+  Crosshair │ Mean: 0.7px   Median: 0.5px
+  Target    │ Mean: 78.9px  Median: 10.6px
+
+── Frames Where Prediction Lands Within Threshold ───────────
+  Threshold       Crosshair       Target
+  ------------------------------------
+  ≤ 10       px       100.0%         4.0%
+  ≤ 20       px       100.0%        13.0%
+  ≤ 30       px       100.0%        22.2%
+  ≤ 50       px       100.0%        36.2%
+============================================================
+```
+
+Decision — is the model ready?
+
+| Target Mean Error | Action |
+|---|---|
+| > 80px | Not ready — check label quality in labels.csv, then retrain |
+| 30–80px | Borderline — collect more data and retrain |
+| 10–30px | Acceptable — proceed to inference |
+| < 10px | Excellent — proceed to inference |
+
+
+### Command 6 — Run Live Inference
+
+Only run this once validation shows acceptable accuracy.
+
+```bash
+python inference.py
+```
+
+Expected:
+```
+[AgentShockCNN] Flattened feature size: 50176
+[load_model] Loaded checkpoint from epoch 27 | val_loss=0.002858 | pixel_error=32.42px
+[inference] Starting live loop at 30 FPS target | Device: cpu
+Press Ctrl+C to stop.
+
+[Frame 00030] Δx=  +22.0px  Δy=  -24.6px  Latency=131.4ms  FPS≈7.6
+[Frame 00060] Δx=  +45.3px  Δy=  -39.0px  Latency=127.6ms  FPS≈7.8
+[Frame 00090] Δx=  +23.5px  Δy=  -23.0px  Latency=125.7ms  FPS≈8.0
+```
+
+Reading the output:
+
+| Value | Example | Meaning |
+|---|---|---|
+| `Δx = +22.0px` | Positive | Target is 22px to the RIGHT of crosshair |
+| `Δx = -41.0px` | Negative | Target is 41px to the LEFT of crosshair |
+| `Δx ≈ 0px` | Near zero | Crosshair is on target — no EMS needed |
+| `Latency = 131ms` | CPU-bound | Time for one full capture→preprocess→CNN cycle |
+| `FPS ≈ 7.6` | CPU-bound | GPU would push this to 30–60 FPS |
+
+Press Ctrl+C to stop.
+
 
 
 
