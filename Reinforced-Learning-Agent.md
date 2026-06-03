@@ -196,8 +196,7 @@ There are a couple different modes you can run the RL Agent in depending on if y
   </tbody>
 </table>
 
-<h2>Common CLI Calls</h2>
-
+<h3>Common CLI Calls</h3>
 <table>
   <thead>
     <tr><th>Goal</th><th>Command</th></tr>
@@ -239,6 +238,61 @@ python run.py --mode test_deploy --ems real</code></pre></td>
     <tr>
       <td>Live closed loop on a person, using HSV as CNN was not implemented</td>
       <td><pre><code>python run.py --mode deploy --cnn hsv --ems real</code></pre></td>
+    </tr>
+  </tbody>
+</table>
+
+## Metrics Evaluations
+<h2>Evaluation Metrics</h2>
+
+<p>Reported by <code>evaluate_full</code> as mean &plusmn; std across seeds. Columns in the output table: PPO (trained) vs the Random floor and Heuristic reference.</p>
+
+<table>
+  <thead>
+    <tr><th>Metric</th><th>Definition</th><th>What it tells you</th><th>Better</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Reward/ep</code></td>
+      <td>Total shaped reward per episode.</td>
+      <td>Sanity check / training-progress signal only.</td>
+      <td>Higher</td>
+    </tr>
+    <tr>
+      <td><code>Hits/ep</code></td>
+      <td>Successful clicks per episode.</td>
+      <td>Raw task throughput. Tight std across seeds = consistency.</td>
+      <td>Higher</td>
+    </tr>
+    <tr>
+      <td><code>Accuracy</code></td>
+      <td>hits / total clicks.</td>
+      <td>Precision the raw hit-count hides. 1.00 = every click lands; low values mean speculative clicking.</td>
+      <td>Higher</td>
+    </tr>
+    <tr>
+      <td><code>Clicks/hit</code></td>
+      <td>Total clicks &divide; hits (inverse of accuracy).</td>
+      <td>How many clicks it takes to score one hit. 1.00 = no wasted clicks.</td>
+      <td>Lower</td>
+    </tr>
+    <tr>
+      <td><code>Pulses/hit</code></td>
+      <td>Total EMS pulses (moves + clicks) &divide; hits.</td>
+      <td>The EMS-specific cost metric — every pulse is a real shock, so fewer per hit is gentler and more efficient.</td>
+      <td>Lower</td>
+    </tr>
+    <tr>
+      <td><code>ClickErr px</code></td>
+      <td>Mean distance (px) from target centre <strong>at the instant of clicking</strong>.</td>
+      <td>Quality of aim — how well-centred it was when it fired, not how it travelled.</td>
+      <td>Lower</td>
+    </tr>
+    <tr>
+      <td><code>Steps/hit</code></td>
+      <td>Mean sim steps from a target spawning to it being hit.</td>
+      <td>Time-to-hit efficiency. (For Random this is noisy — few hits means few, erratic samples and a large std.)</td>
+      <td>Lower</td>
     </tr>
   </tbody>
 </table>
