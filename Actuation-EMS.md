@@ -23,9 +23,13 @@ The Actuation subsystem is the physical interface between the digital control sy
 
 ## Wiring
 ```
-block diagram 
+L = Left movement electrodes
+R = Right movement electrodes
+C = Click movement electrodes
+T = TENS units
 ```
-> 🚧 _Full wiring diagram to be added._
+<img width="526" height="532" alt="image" src="https://github.com/user-attachments/assets/dd6e3a40-a6df-4cc3-ab88-a95d3789c8d2" />
+
 
 ## Electrode Placement
 
@@ -60,5 +64,4 @@ Key firmware behaviours:
 ## Known Issues / Limitations
 
 - Muscle fatigue reduces response amplitude over repeated sessions
-- Arm movement is non-linear relative to pulse duration — requires calibration
 - Response latency from MCU relay to physical movement: ~20–40ms
