@@ -242,7 +242,6 @@ python run.py --mode test_deploy --ems real</code></pre></td>
   </tbody>
 </table>
 
-## Metrics Evaluations
 <h2>Evaluation Metrics</h2>
 
 <p>Reported by <code>evaluate_full</code> as mean &plusmn; std across seeds. Columns in the output table: PPO (trained) vs the Random floor and Heuristic reference.</p>
