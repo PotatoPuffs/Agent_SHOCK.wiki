@@ -7,21 +7,19 @@
 The Actuation subsystem is the physical interface between the digital control system and the human body. It receives serial commands from the Middleware and delivers precisely timed electrical pulses to the forearm muscles via a TENS device, causing the arm to move the mouse laterally.
 
 ### How It Works
->[!NOTE]
->1. The Arduino MCU receives a serial command (e.g. `C0D50\n`)
+1. The Arduino MCU receives a serial command (e.g. `C0D50\n`)
 2. It triggers the corresponding relay for the specified duration
 3. The relay connects/disconnects the TENS output channel to the electrodes on the forearm and hand
 4. The electrical pulse causes the target muscle group to contract
 5. The forearm movement physically moves the mouse cursor left or right and the finger movement clicks the mouse
 
 ## Hardware Components
->[!NOTE]
->| Component | Purpose |
->|---|---|
->| Arduino Uno | Microcontroller — parses commands and switches relays |
->| 3× relay modules | Electronic switches for each TENS channel |
->| TENS / EMS unit | Generates the electrical stimulation waveform |
->| Electrode pads (×6) | Deliver current to forearm and hand muscle groups — 2 per channel |
+| Component | Purpose |
+|---|---|
+| Arduino Uno | Microcontroller — parses commands and switches relays |
+| 3× relay modules | Electronic switches for each TENS channel |
+| TENS / EMS unit | Generates the electrical stimulation waveform |
+| Electrode pads (×6) | Deliver current to forearm and hand muscle groups — 2 per channel |
 
 ## Wiring
 ```
