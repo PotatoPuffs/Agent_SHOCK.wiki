@@ -37,7 +37,8 @@ T = TENS units
 - Target muscle groups: **forearm flexors** (cursor left) and **forearm extensors** (cursor right) and **Right index finger flexor** (Left click)
 - Placement: forearm and hand only — never near the chest, heart, or head/neck
 
-> 🚧 _Electrode placement diagram to be added._
+<img width="4284" height="5712" alt="IMG_0923" src="https://github.com/user-attachments/assets/ed0da63e-9f98-4e42-9309-73e12b3f1479" />
+
 
 ## Firmware
 
