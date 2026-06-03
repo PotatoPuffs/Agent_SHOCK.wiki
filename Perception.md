@@ -431,3 +431,6 @@ Press Ctrl+C to stop.
 | `prev_target_direction` | +1/0/-1 | Was target moving right, still, or left |
 | `prev_cursor_direction` | +1/0/-1 | Was cursor moving right, still, or left |
 | `prev_action` | 0–3 | What EMS pulse level fired last frame |
+
+
+***
