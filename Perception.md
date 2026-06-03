@@ -2,6 +2,15 @@
 
 >**Owner:** Amadee Thotawatta (Vision + Perception Engineer), Angelyn Co (Perception Calibration)
 
+## Table of Contents
+1. [The Full Process](#1-the-full-process)
+2. [System Architecture](#2-system-architecture)
+3. [File Overview](#3-file-overview)
+4. [Installation and Setup](#4-installation-and-setup)
+5. [Step by Step Commands](#5-step-by-step-commands)
+6. [Important Parameters and Features](#6-important-parameters-and-features)
+
+
 ### **Purpose**
 
 The Perception subsystem is responsible for reading the state of the game from the screen and extracting the information the RL agent needs to make decisions. 
@@ -15,7 +24,7 @@ The CNN solves a visual perception problem: given a raw screenshot of the game, 
 
 ***
 
-## The Full Process 
+## 1. The Full Process 
 
 **Step 1 — Collect** 
 
@@ -69,7 +78,7 @@ inference.py loads best_cnn.pth, inference runs continuously while game is open:
 
 ***
 
-## System Architecture 
+## 2. System Architecture 
 
 ```
 ╔══════════════════════════════════════════════════════════════════╗
@@ -136,7 +145,7 @@ inference.py loads best_cnn.pth, inference runs continuously while game is open:
 
 ***
 
-## File Overview 
+## 3. File Overview 
 
 | File | Phase | Purpose |
 |---|---|---|
@@ -150,7 +159,69 @@ inference.py loads best_cnn.pth, inference runs continuously while game is open:
 
 
 ***
-## Step-by-Step Commands 
+## 4. Installation and Setup 
+
+### Step 1 — Create a Virtual Environment
+
+```bash
+# Inside your project folder
+python -m venv venv
+
+# Activate — Windows
+venv\Scripts\activate
+
+# Activate — macOS / Linux
+source venv/bin/activate
+```
+
+You will see `(venv)` at the start of your terminal prompt. Always activate before running any project commands.
+
+### Step 2 — Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+This installs:
+
+| Package | Version | Why It Is Needed |
+|---|---|---|
+| `torch` | >= 2.0.0 | PyTorch — deep learning framework. Tensors, autograd, nn.Module, optimisers |
+| `torchvision` | >= 0.15.0 | Image transforms used in dataset.py and inference.py |
+| `numpy` | >= 1.24.0 | Array operations, colour mask arrays, coordinate arithmetic |
+| `pandas` | >= 2.0.0 | Reads labels.csv into a DataFrame for the Dataset class |
+| `Pillow` | >= 9.0.0 | Loads PNG frames from disk; converts mss screenshots to PIL Images |
+| `opencv-python` | >= 4.7.0 | HSV colour thresholding, contour detection in collect_data.py |
+| `mss` | >= 9.0.0 | Ultra-fast screen capture — reads OS display buffer directly |
+| `tqdm` | >= 4.65.0 | Live progress bar during training epochs |
+
+### Step 3 — GPU Setup (Optional but Recommended)
+
+The default install gives the CPU-only version. If you have an NVIDIA GPU:
+
+```bash
+# Uninstall CPU version first
+pip uninstall torch torchvision
+
+# Install with CUDA 11.8
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+
+# Or CUDA 12.1
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+```
+
+Find the right command for your system at: https://pytorch.org/get-started/locally/
+
+Verify GPU is detected:
+```bash
+python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+# Expected if GPU found:
+# True
+# NVIDIA GeForce RTX 3080
+```
+
+***
+## 5. Step by Step Commands 
 
 ### Command 1 — Verify Installation
 
@@ -231,6 +302,7 @@ Epoch 1/50
 Epoch 2/50
   Train Loss : 0.011053 | Val Loss : 0.002964 | Pixel Error : 37.31px | LR : 1.00e-03
   ✓ Saved best model → checkpoints/best_cnn.pth
+```
 
 
 ### Command 5 — Validate Localisation Accuracy
@@ -309,17 +381,48 @@ Reading the output:
 
 Press Ctrl+C to stop.
 
+***
 
+## 6. Important Parameters and Features
 
+### Training Parameters (train.py CONFIG)
 
-## Components
+| Parameter | Default | What It Controls | Guidance |
+|---|---|---|---|
+| `batch_size` | 32 | Frames per weight update | Lower if GPU memory error; higher = faster but needs more memory |
+| `epochs` | 50 | Max training passes | Early stopping usually triggers before this |
+| `lr` | 1e-3 | Learning rate — size of each weight update step | Too high = unstable; too low = slow |
+| `weight_decay` | 1e-4 | L2 regularisation — penalises large weights | Helps generalisation on small datasets |
+| `patience` | 8 | Epochs without improvement before early stopping | Increase if model seems to stop too early |
+| `input_h/w` | 224 | CNN input resolution | Must match across all files — do not change without retraining |
 
-### Screen Capture
+### Data Collection Parameters (collect_data.py)
 
-The subsystem captures a defined region of the screen at runtime. The capture region is configurable and must be aligned to the browser game window.
+| Parameter | Default | What It Controls |
+|---|---|---|
+| `GAME_WIDTH` | 1920 | Your screen width — adjust to match your monitor |
+| `GAME_HEIGHT` | 1090 | Game viewport height (screen height minus browser chrome) |
+| `GAME_TOP` | 110 | Pixels from top of screen to where game content starts |
+| `fps` | 10 | Capture rate — 10fps x 120s = ~1200 raw frames per session |
+| `duration_seconds` | 120 | Length of each collection session |
 
-- Tool: `mss` or `pyautogui` screenshot
-- Configurable via `CAPTURE_REGION` in `screen_agent.py`
+### Inference Parameters (inference.py)
 
-<img width="384" height="216" alt="AI Project Demo Presentation_Group 14" src="https://github.com/user-attachments/assets/ed4e68fc-4964-463b-801c-97045906d0fc" />
+| Parameter | Default | What It Controls |
+|---|---|---|
+| `FRAME_W / FRAME_H` | 1920 / 1080 | Screen resolution for denormalising coordinates |
+| `target_fps` | 30 | Target inference rate — GPU needed to achieve this |
+| `CAPTURE_REGION` | Full screen | Crop to game window only for better performance |
 
+| Key | Type | Meaning |
+|---|---|---|
+| `cx`, `cy` | pixels | Current crosshair position |
+| `tx`, `ty` | pixels | Current target position |
+| `delta_x` | pixels ± | Signed horizontal distance — drives EMS direction |
+| `delta_y` | pixels ± | Signed vertical distance |
+| `distance` | pixels | Straight-line gap between crosshair and target |
+| `target_move_x` | pixels ± | How far target moved horizontally since last frame |
+| `target_move_y` | pixels ± | How far target moved vertically since last frame |
+| `prev_target_direction` | +1/0/-1 | Was target moving right, still, or left |
+| `prev_cursor_direction` | +1/0/-1 | Was cursor moving right, still, or left |
+| `prev_action` | 0–3 | What EMS pulse level fired last frame |
