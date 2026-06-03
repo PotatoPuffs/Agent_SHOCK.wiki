@@ -272,6 +272,8 @@ Switch to your Aiming.Pro browser tab NOW — collection starts in 3s
   CSV path              : data/labels.csv
   Frames directory      : data/frames/
 ```
+*Figure 1: collect_data.py output — 179 labelled frames saved, 5 skipped (no red target detected)*
+<img width="775" height="422" alt="Collecting Data - Terminal Output" src="https://github.com/user-attachments/assets/5500aa38-1e91-4cfd-b277-7c700f0d4b17" />
 
 Tips:
 - You have 3 seconds to click on your browser window after running
@@ -303,7 +305,8 @@ Epoch 2/50
   Train Loss : 0.011053 | Val Loss : 0.002964 | Pixel Error : 37.31px | LR : 1.00e-03
   ✓ Saved best model → checkpoints/best_cnn.pth
 ```
-
+*Figure 2: train.py output — 3336 frames loaded, early stopping triggered at epoch 15, best val_loss: 0.000056*
+<img width="772" height="858" alt="Training CNN - Terminal Output" src="https://github.com/user-attachments/assets/399d65dd-65fb-4998-8840-71d3c7351079" />
 
 ### Command 5 — Validate Localisation Accuracy
 
@@ -338,6 +341,8 @@ Expected:
   ≤ 50       px       100.0%        36.2%
 ============================================================
 ```
+*Figure 3: Validation report on 3336 frames. Crosshair localisation is strong (mean 5.4px, 100% within 20px). Target localisation is weaker (mean 258.1px) — only 23.2% of frames within 50px — indicating the model needs more training data to reliably track the target.*
+<img width="911" height="532" alt="Localisation Accuracy Report - Terminal Output" src="https://github.com/user-attachments/assets/7bad150d-a1c3-4345-898d-37b167ad97dd" />
 
 Decision — is the model ready?
 
