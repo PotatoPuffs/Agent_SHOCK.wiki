@@ -97,6 +97,11 @@ python perception/train.py
 python perception/validate_localisation.py
 ```
  
+### Live closed loop on a person (CNN perception + real EMS)
+```bash
+python run.py --mode deploy --cnn real --ems real
+```
+
 ---
  
 ## Demo
