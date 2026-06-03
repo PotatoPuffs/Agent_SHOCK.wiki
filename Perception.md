@@ -76,20 +76,20 @@ inference.py loads best_cnn.pth, inference runs continuously while game is open:
 ║                    OFFLINE — Training Phase                      ║
 ╠══════════════════════════════════════════════════════════════════╣
 ║                                                                  ║
-║  ┌──────────────────┐     ┌──────────────────┐                  ║
-║  │  collect_data.py  │────▶│  data/frames/    │                  ║
-║  │                   │     │  data/labels.csv  │                  ║
-║  │  mss screen cap   │     └────────┬─────────┘                  ║
-║  │  HSV colour mask  │              │                            ║
-║  │  Auto-labelling   │              ▼                            ║
-║  └──────────────────┘     ┌──────────────────┐                  ║
-║                            │   dataset.py     │                  ║
-║                            │  Transforms      │                  ║
-║                            │  DataLoaders     │                  ║
-║                            │  Train/Val split │                  ║
-║                            └────────┬─────────┘                  ║
-║                                     │                            ║
-║                                     ▼                            ║
+║  ┌──────────────────┐     ┌──────────────────┐                   ║
+║  │  collect_data.py │────▶│  data/frames/    │                   ║
+║  │                  │     │  data/labels.csv │                   ║
+║  │  mss screen cap  │     └────────┬─────────┘                   ║
+║  │  HSV colour mask │              │                             ║
+║  │  Auto-labelling  │              ▼                             ║
+║  └──────────────────┘     ┌──────────────────┐                   ║
+║                           │   dataset.py     │                   ║
+║                           │  Transforms      │                   ║
+║                           │  DataLoaders     │                   ║
+║                           │  Train/Val split │                   ║
+║                           └────────┬─────────┘                   ║
+║                                    │                             ║
+║                                    ▼                             ║
 ║                            ┌──────────────────┐                  ║
 ║                            │    train.py      │                  ║
 ║                            │  MSELoss         │                  ║
@@ -108,27 +108,27 @@ inference.py loads best_cnn.pth, inference runs continuously while game is open:
 ║  Game Screen                                                     ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  capture_frame()     ← mss reads OS display buffer              ║
+║  capture_frame()     ← mss reads OS display buffer               ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  preprocess_frame()  ← resize 224×224, normalise                ║
+║  preprocess_frame()  ← resize 224×224, normalise                 ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  AgentShockCNN()     ← load best_cnn.pth weights                ║
-║  forward pass        → [Cx, Cy, Tx, Ty] normalised              ║
+║  AgentShockCNN()     ← load best_cnn.pth weights                 ║
+║  forward pass        → [Cx, Cy, Tx, Ty] normalised               ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  Δx = Tx - Cx        ← signed horizontal pixel error            ║
-║  Δy = Ty - Cy        ← signed vertical pixel error              ║
+║  Δx = Tx - Cx        ← signed horizontal pixel error             ║
+║  Δy = Ty - Cy        ← signed vertical pixel error               ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  game_state dict     ← positions + distances + movement history ║
+║  game_state dict     ← positions + distances + movement history  ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  rl_agent_callback   → action (0=none, 1=low, 2=med, 3=high)   ║
+║  rl_agent_callback   → action (0=none, 1=low, 2=med, 3=high)     ║
 ║      │                                                           ║
 ║      ▼                                                           ║
-║  micro-ROS → ESP32 → TENS relay → forearm contraction           ║
+║  micro-ROS → ESP32 → TENS relay → forearm contraction            ║
 ║                                                                  ║
 ╚══════════════════════════════════════════════════════════════════╝
 ```
