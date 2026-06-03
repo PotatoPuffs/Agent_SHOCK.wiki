@@ -295,6 +295,9 @@ python run.py --mode test_deploy --ems real</code></pre></td>
     </tr>
   </tbody>
 </table>
+<p align="center"><img width="954" height="268" alt="image" src="https://github.com/user-attachments/assets/3c4a90e1-3883-4b84-9e41-a0c658a42ac5" /><br><em>Example of Evaluation</em></p>
+<em>Example of Evaluation</em>
+
 
 ## Sim-to-Real Gap
 
