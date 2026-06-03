@@ -176,7 +176,7 @@ There are a couple different modes you can run the RL Agent in depending on if y
     <tr>
       <td><code>--cnn real</code></td>
       <td><code>RealCNNObserver</code></td>
-      <td>CNN Agent (screen capture), unfortunately wasn't successfully implemented.</td>
+      <td>CNN Agent (screen capture), semi-successfully implementation, CNN works, but it could be better.</td>
     </tr>
     <tr>
       <td><code>--ems sim</code></td>
