@@ -9,6 +9,7 @@
 ### 🔬 Subsystems
 - [Perception](Perception)
 - [Cognition](Reinforced-Learning-Agent)
+- [New Cognition](https://github.com/PotatoPuffs/Agent_SHOCK/wiki/Convolutional-Neural-Network-(CNN))
 - [Middleware](Middleware)
 - [Actuation](Actuation-EMS)
 
