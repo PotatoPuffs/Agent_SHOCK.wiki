@@ -43,7 +43,7 @@
   </tbody>
 </table>
 
-<h2>Contract</h2>
+<h2>Feeding into RL Agent</h2>
 
 <p>The observer returns exactly what the RL agent consumes, identical to the HSV observer:</p>
 
