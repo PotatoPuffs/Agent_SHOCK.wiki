@@ -20,6 +20,8 @@ cd Agent_SHOCK
 ---
  
 ## Python Dependencies
+
+It's usually best to create a virtual environment for this project so requirements/dependencies don't clash with your existing system's packages - [Create Python Virtual Environment](https://www.w3schools.com/python/python_virtualenv.asp). Then, _**after activating your virtual environment**_, you can run the following command to include the requirements listed:
  
 ```bash
 pip install -r requirements.txt
@@ -51,10 +53,16 @@ ls /dev/tty*
 ```
 Look for `/dev/ttyACM0` or `/dev/ttyUSB0`
  
-Update the port in `hardware/ems_controller.py`:
+Update the port in `integration/ems_controller.py`:
 ```python
 SERIAL_PORT = "/dev/cu.usbmodem101"  # macOS example
 SERIAL_PORT = "COM10"                 # Windows example
+```
+
+and in `run.py`:
+```python
+ARDUINO_PORT = "/dev/cu.usbmodem101"  # macOS example
+ARDUINO_PORT = "COM10"                 # Windows example
 ```
  
 ---
