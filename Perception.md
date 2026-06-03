@@ -51,15 +51,186 @@ checkpoints/best_cnn.pth
 
 **Step 3 — Validate**
 
-validate_localisation.py loads best_cnn.pth
-Reports per-object accuracy:
+validate_localisation.py loads best_cnn.pth, reports per-object accuracy:
 * Crosshair pixel error (mean, median, max)
 * Target pixel error (mean, median, max)
 
 
 **Step 4 — Inference**
 
+inference.py loads best_cnn.pth, inference runs continuously while game is open:
+* Captures screen every ~33ms (30 FPS target)
+* Preprocesses frame identically to training
+* CNN forward pass → [Cx, Cy, Tx, Ty]
+* Computes Δx, Δy, Euclidean distance
+* Tracks previous frame movement
+* Passes game_state to rl_agent_callback
 
+
+***
+
+## System Architecture 
+
+```
+╔══════════════════════════════════════════════════════════════════╗
+║                    OFFLINE — Training Phase                      ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ┌──────────────────┐     ┌──────────────────┐                  ║
+║  │  collect_data.py  │────▶│  data/frames/    │                  ║
+║  │                   │     │  data/labels.csv  │                  ║
+║  │  mss screen cap   │     └────────┬─────────┘                  ║
+║  │  HSV colour mask  │              │                            ║
+║  │  Auto-labelling   │              ▼                            ║
+║  └──────────────────┘     ┌──────────────────┐                  ║
+║                            │   dataset.py     │                  ║
+║                            │  Transforms      │                  ║
+║                            │  DataLoaders     │                  ║
+║                            │  Train/Val split │                  ║
+║                            └────────┬─────────┘                  ║
+║                                     │                            ║
+║                                     ▼                            ║
+║                            ┌──────────────────┐                  ║
+║                            │    train.py      │                  ║
+║                            │  MSELoss         │                  ║
+║                            │  Adam optimiser  │                  ║
+║                            │  Early stopping  │                  ║
+║                            └────────┬─────────┘                  ║
+║                                     │                            ║
+║                                     ▼                            ║
+║                            ┌──────────────────┐                  ║
+║                            │  best_cnn.pth    │ ← saved weights  ║
+║                            └──────────────────┘                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                    LIVE — Inference Phase                        ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  Game Screen                                                     ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  capture_frame()     ← mss reads OS display buffer              ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  preprocess_frame()  ← resize 224×224, normalise                ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  AgentShockCNN()     ← load best_cnn.pth weights                ║
+║  forward pass        → [Cx, Cy, Tx, Ty] normalised              ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  Δx = Tx - Cx        ← signed horizontal pixel error            ║
+║  Δy = Ty - Cy        ← signed vertical pixel error              ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  game_state dict     ← positions + distances + movement history ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  rl_agent_callback   → action (0=none, 1=low, 2=med, 3=high)   ║
+║      │                                                           ║
+║      ▼                                                           ║
+║  micro-ROS → ESP32 → TENS relay → forearm contraction           ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+```
+
+
+***
+
+## File Overview 
+
+| File | Phase | Purpose |
+|---|---|---|
+| `model.py` | Both | CNN architecture — convolutional backbone + coordinate regression head |
+| `dataset.py` | Offline | Loads frames from disk, applies transforms, builds train/val DataLoaders |
+| `collect_data.py` | Offline | Captures game screenshots and auto-labels target/crosshair coordinates |
+| `train.py` | Offline | Full training loop — loss, optimiser, checkpointing, early stopping |
+| `validate_localisation.py` | Offline | Per-object accuracy report — crosshair and target separately |
+| `inference.py` | Live | Real-time screen capture → CNN → game_state → RL agent callback |
+| `requirements.txt` | Setup | All Python package dependencies |
+
+
+***
+## Step-by-Step Commands 
+
+### Command 1 — Verify Installation
+
+```bash
+python -c "import torch, torchvision, numpy, pandas, PIL, cv2, mss, tqdm; print('All imports OK')"
+```
+
+Expected:
+```
+All imports OK
+```
+
+### Command 2 — Verify CNN Architecture
+
+```bash
+python model.py
+```
+
+Expected:
+```
+[AgentShockCNN] Flattened feature size: 50176
+Total parameters: 12,951,252
+Input  shape : torch.Size([4, 3, 224, 224])
+Output shape : torch.Size([4, 4])
+Output min   : 0.4227
+Output max   : 0.5795
+Shape check PASSED ✓
+```
+
+### Command 3 — Collect Training Data
+
+Open Aiming.Pro drill #52502 in your browser before running this.
+
+```bash
+python collect_data.py
+```
+
+Expected:
+```
+[collect] Auto-collecting for 120s at 10fps
+Switch to your Aiming.Pro browser tab NOW — collection starts in 3s
+
+  Frame 0198 | target=( 980, 476)  crosshair=( 960, 545) | skipped=22
+
+[collect] Done!
+  Labelled frames saved : 198
+  Frames skipped        : 22  (no red target detected)
+  CSV path              : data/labels.csv
+  Frames directory      : data/frames/
+```
+
+Tips:
+- You have 3 seconds to click on your browser window after running
+- Run this command multiple times — each session appends to the same CSV
+- Aim for 3000–5000 total labelled frames across all sessions
+- If skipped frames are very high (>50%), the game window may not be focused
+- Play naturally and move the mouse to create varied crosshair/target positions
+
+
+### Command 4 — Train the CNN
+
+```bash
+python train.py
+```
+
+Expected:
+```
+[AimingProDataset] Loaded 786 labelled frames from 'data/labels.csv'
+[build_dataloaders] Train: 669 frames | Val: 117 frames | Batch size: 32
+[AgentShockCNN] Flattened feature size: 50176
+[train] Model parameters: 12,951,252
+[train] Training device: cpu
+
+Epoch 1/50
+  Train Loss : 0.135058 | Val Loss : 0.014156 | Pixel Error : 105.14px | LR : 1.00e-03
+  ✓ Saved best model → checkpoints/best_cnn.pth
+
+Epoch 2/50
+  Train Loss : 0.011053 | Val Loss : 0.002964 | Pixel Error : 37.31px | LR : 1.00e-03
+  ✓ Saved best model → checkpoints/best_cnn.pth
 
 
 
@@ -76,40 +247,3 @@ The subsystem captures a defined region of the screen at runtime. The capture re
 
 <img width="384" height="216" alt="AI Project Demo Presentation_Group 14" src="https://github.com/user-attachments/assets/ed4e68fc-4964-463b-801c-97045906d0fc" />
 
-### Target Detection (CV Pipeline)
-
-A computer vision pipeline processes each captured frame to locate the target:
-
-- Converts frame to HSV colour space
-- Applies colour thresholding to isolate target blob
-- Uses blob detection or contour finding to extract target centre coordinates
-- Debug mode (`--debug` flag) opens a CV window showing what the detector sees
-
-### CNN Inference
-
-> 🚧 _CNN model integration in progress. Details to be added._
-
-A convolutional neural network (CNN) is used to identify the target and crosshair with greater robustness than pure colour thresholding, particularly under varying game visual conditions.
-
-- Model architecture: _[to be specified]_
-- Input: cropped frame region
-- Output: target bounding box or (x, y) centre
-
-### Calibration
-
-> 🚧 _Calibration pipeline in progress. Details to be added._
-
-A calibration step maps screen pixel coordinates to the physical cursor space, accounting for display scaling and game window position.
-
-## Tuning
-
-| Parameter | Location | Effect |
-|---|---|---|
-| `CAPTURE_REGION` | `screen_agent.py` | Defines which part of screen to capture |
-| HSV range in `detect_target_x` | `screen_agent.py` | Adjust if targets aren't detected correctly |
-
-## Known Issues / Limitations
-
-- Detection performance degrades if the game window is partially obscured
-- HSV thresholds may need re-tuning if the game's visual theme changes
-- Latency from screen capture adds ~10–30ms to the control loop
