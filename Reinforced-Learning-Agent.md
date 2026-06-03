@@ -248,5 +248,6 @@ python run.py --mode test_deploy --ems real</code></pre></td>
 Training in simulation is faster and safer, but the real environment introduces additional challenges:
 
 - **Latency:** screen capture + inference + serial + muscle response adds ~50–100ms
-- **Non-linearity:** arm doesn't move proportionally to pulse duration
 - **Fatigue:** repeated stimulation reduces muscle response over time
+
+Keep these in mind if you're trying out this system!
