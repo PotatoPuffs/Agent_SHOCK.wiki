@@ -11,7 +11,7 @@ The Middleware subsystem acts as the communication bridge between the software l
 - **Python** — sends serial commands to the Arduino
 - **PySerial** — Python library for serial communication over USB
 - **pynput** — Python library for keyboard input (spacebar toggle)
-- **Arduino firmware** (`env/sketch_zap.ino`) — receives commands and switches relays
+- **Arduino firmware** (`env/sketch_zap.ino`) which is now the main.cpp in this section — receives commands and switches relays
 - **PlatformIO** - Allows  for VSCode to connect to the arduino board.
 
 ## Python Dependencies
